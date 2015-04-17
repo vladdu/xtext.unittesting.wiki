@@ -8,24 +8,29 @@ In the examples below we will use the Domainmodel Example for testing. This exam
 not available yet from here
 
 ## Testing DSL files
+
 In real world projects it has proven to be helpful to have a set of simple models that show certain aspects of your DSL and then just try to read the file.
 
-xtext-utils provides the base class XtextTest with which you can
+xtext.unittesting provides the base class XtextTest with which you can
 
-unit-test parser-rules and terminals
-integration-test DSL files including
-parse into EMF model
-resolve cross refs
-assert custom validations
-serialize emf to text
-compare serialized to input model (assuming input-file is correctly formatted)
+* unit-test parser-rules and terminals
+* integration-test DSL files including
+* parse into EMF model
+* resolve cross refs
+* assert custom validations
+* serialize emf to text
+* compare serialized to input model (assuming input-file is correctly formatted)
 
 ## Usage
 By default, XtextTest searches for models on the classpath. So just put it either beside your unit-test in the java-folder or create a folder added as resource folder where you put your test-models. Consider adding a folder named like the test-class wich then contains all tested models.
+
 Add a dependency to plugin org.eclipselabs.xtext.utils.unittesting in MANIFEST.MF
 Derive your test class from org.eclipselabs.xtext.utils.unittesting.XtextTest
+
 Add @RunWith(XtextRunner.class) as class annotation
 Add @InjectWith(<MyDsl>InjectorProvider.class) as class annotation. Xtext will generate an implementation of IInjectorProvider for your DSL.
+
+```java
 @RunWith(XtextRunner2.class)
 @InjectWith(DomainmodelInjectorProvider.class)
 public class ModelFileTest extends XtextTest {
@@ -33,6 +38,7 @@ public class ModelFileTest extends XtextTest {
    // your tests go here
 
 }
+```
 
 ### integration-style model testing
 The most basic thing you can do is parse a model file and assure it is both valid when read and correctly serialized. Invoke the testFile method with a path to your model file (relative to classpath root).
@@ -41,9 +47,13 @@ We use the domainmodel example shipped with xtext to demonstrate the capabilitie
 
 Model file resources/ModelFileTest/person_no_attributes.dmodel:
 
+```
 entity Person { }
+```
+
 Test class org.eclipse.xtext.example.domainmodel.tests.ModelFileTest:
 
+```java
 @RunWith(XtextRunner2.class)
 @InjectWith(DomainmodelInjectorProvider.class)
 public class ModelFileTest extends XtextTest {
@@ -56,14 +66,17 @@ public class ModelFileTest extends XtextTest {
                 testFile("person_no_attributes.dmodel");
         }
 }
+```
+
 This test method will fail when
 
-The model has syntax errors
-The model has cross references to external model files (which are not loaded in this example)
-Scoping does not work (which is part of cross-ref resolving)
-The model produces any warnings or errors
-The serialized/formatted form does not match the input
-Cross reference resolving
+* The model has syntax errors
+* The model has cross references to external model files (which are not loaded in this example)
+* Scoping does not work (which is part of cross-ref resolving)
+* The model produces any warnings or errors
+* The serialized/formatted form does not match the input
+* Cross reference resolving
+
 If your model has cross references to model elements from external model elements you, these model files must be passed as additional arguments for the testFile() method.
 
 Consider this example person2_extends_person.dmodel:
