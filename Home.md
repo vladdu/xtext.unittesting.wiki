@@ -80,20 +80,25 @@ This test method will fail when
 If your model has cross references to model elements from external model elements you, these model files must be passed as additional arguments for the testFile() method.
 
 Consider this example person2_extends_person.dmodel:
-
+```
 entity Person2 extends Person { }
+```
+
 To successfully parse testcase02.dmodel the reference to the supertype Person must be resolved, which is defined in testcase01.dmodel.
 
 The test method looks like this:
 
+```java
 @Test
 public void person2_extends_person(){
         testFile("person2_extends_person.dmodel", "person_no_attributes.dmodel");
 }
+```
 
 ### Fluent validation assertions
 To test validation rules example models that violate constraints are required as input models. A fluent API allows to define the exact asserted constraint violation:
 
+```java
   testFile(".....");
 // error line 1: person.name-feature is missing display name
 assertConstraints(
@@ -103,10 +108,11 @@ assertConstraints(
         .named("name")
         .oneOfThemContains("missing display name")
 );
+```
 
 ### Unit-style grammar testing
 In order to test this grammar snippet:
-
+```
 // from Xbase.xtext
 QualifiedName:
   ValidID (=>'.' ValidID)*;
@@ -118,8 +124,11 @@ terminal ID:
 // from Domainmodel.xtext
 QualifiedNameWithWildCard :
   QualifiedName  ('.' '*')?;
+```
+
 You might want to run these tests; just a first draft for showing how it works:
 
+```java
 @RunWith(XtextRunner2.class)
 @InjectWith(DomainmodelInjectorProvider.class)
 public class ParserAndLexerTest extends XtextTest {
@@ -149,6 +158,7 @@ public class ParserAndLexerTest extends XtextTest {
                 testParserRule("foo.*", "QualifiedNameWithWildCard");
         }
 }
+```
 
 ## Disabling behavior
 Sometimes you may need to ignore problems or disable some of the tested features, like formatting or serializing. This can be done by calling the following methods
