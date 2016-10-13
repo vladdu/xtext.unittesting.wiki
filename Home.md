@@ -161,15 +161,16 @@ public class ParserAndLexerTest extends XtextTest {
 ```
 
 ## Disabling behavior
-Sometimes you may need to ignore problems or disable some of the tested features, like formatting or serializing. This can be done by calling the following methods
+Sometimes you may need to ignore problems or disable some of the tested features, like formatting or serializing. This can be done by calling the following methods:
 
-ignoreFormattingDifferences(): Does not fail the test when the serialized file does not match the expected file
-ignoreParserWarnings(): Does not fail the test if there are parser warnings
-ignoreSerializationDifferences()
-ignoreUnassertedWarnings()
-suppressSerialization(): Does not invoke the serializer at all
-ignoreOsSpecificNewline(): Text file comparison will ignore OS specific newlines by harmonizing expected and serialized text with Unix style newline.
-The appropriate place will be most likely a @Before annotated method, but sometimes in a test method before invoking testFile().
+  * `ignoreFormattingDifferences()`: Does not fail the test when the serialized file does not match the expected file
+  * `ignoreParserWarnings()`: Does not fail the test if there are parser warnings
+  * `ignoreSerializationDifferences()`
+  * `ignoreUnassertedWarnings()`
+  * `suppressSerialization()`: Does not invoke the serializer at all
+  * `ignoreOsSpecificNewline()`: Text file comparison will ignore OS specific newlines by harmonizing expected and serialized text with Unix style newline.
+
+The appropriate place will be most likely a @Before annotated method, but sometimes in a test method before invoking `testFile()`.
 
 ## Troubleshooting
 Error message "Content is not allowed in prolog."
